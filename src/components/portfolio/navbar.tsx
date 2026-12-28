@@ -41,7 +41,12 @@ export function Navbar({ visible }: { visible: boolean }) {
         transition={{ type: "spring", stiffness: 140, damping: 22 }}
         className="no-print fixed inset-x-0 top-4 z-50 flex justify-center px-4"
       >
-        <nav className="glass flex w-full max-w-6xl items-center justify-end gap-4 rounded-2xl px-4 py-2.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]">
+        <nav className="glass flex w-full max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]" style={{ backgroundColor: "rgba(5, 7, 13, 0.92)" }}>
+          <a href="#top" className="min-w-0 text-left leading-tight">
+            <span className="block truncate text-sm font-bold text-white">Matheeshan Sinnathamby</span>
+            <span className="block text-[11px] font-medium text-cyan-200">Full Stack Developer</span>
+          </a>
+
           <ul className="portfolio-nav-links hidden items-center gap-1">
             {links.map((l) => (
               <li key={l.href}>
@@ -92,7 +97,7 @@ export function Navbar({ visible }: { visible: boolean }) {
             id="portfolio-mobile-navigation"
             className="portfolio-nav-mobile no-print fixed inset-x-4 top-20 z-40 max-h-[calc(100svh-6rem)] overflow-y-auto"
           >
-            <div className="glass rounded-2xl p-3">
+            <div className="glass rounded-2xl border border-white/15 p-3 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl" style={{ backgroundColor: "rgba(5, 7, 13, 0.97)" }}>
               {links.map((l) => (
                 <a
                   key={l.href}
