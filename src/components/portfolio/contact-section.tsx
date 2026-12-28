@@ -3,10 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Code2,
   ExternalLink,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from "lucide-react";
 import { profile } from "@/lib/cv-data";
@@ -44,7 +44,7 @@ export function ContactSection() {
       } = await response.json();
 
       if (!response.ok || !result.ok) {
-        throw new Error(result.error || "The message could not be sent. Please email directly.");
+        throw new Error(result.error || "The message could not be sent. Please try again or contact me on LinkedIn.");
       }
 
       setStatus(result.stored === false ? "sent-unarchived" : "sent");
@@ -54,7 +54,7 @@ export function ContactSection() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "The message could not be sent. Please email directly.",
+          : "The message could not be sent. Please try again or contact me on LinkedIn.",
       );
     }
   }
@@ -73,7 +73,7 @@ export function ContactSection() {
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something fast, secure and user-focused."
-          description={`Available for an ${profile.availability.toLowerCase()} — ${profile.workAuthorization.toLowerCase()}. Send a message directly using the form below.`}
+          description="Available immediately for full-time roles in the United Kingdom. I hold a UK Graduate Route visa valid to 29 October 2028. Send a message using the form below."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
@@ -98,28 +98,6 @@ export function ContactSection() {
                 <p className="mt-1 text-sm text-cyan-200">{profile.title}</p>
 
                 <ul className="mt-8 space-y-4 text-sm">
-                  <li>
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="group flex items-center gap-4 text-slate-200"
-                    >
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10 transition group-hover:bg-cyan-400/20">
-                        <Mail className="h-4 w-4 text-cyan-300" />
-                      </span>
-                      {profile.email}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={profile.phoneHref}
-                      className="group flex items-center gap-4 text-slate-200"
-                    >
-                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10 transition group-hover:bg-cyan-400/20">
-                        <Phone className="h-4 w-4 text-cyan-300" />
-                      </span>
-                      {profile.phone}
-                    </a>
-                  </li>
                   <li className="flex items-center gap-4 text-slate-200">
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10">
                       <MapPin className="h-4 w-4 text-cyan-300" />
@@ -142,6 +120,20 @@ export function ContactSection() {
                   </li>
 
 
+                  <li>
+                    <a
+                      href={profile.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center gap-4 text-slate-200"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10 transition group-hover:bg-cyan-400/20">
+                        <Code2 className="h-4 w-4 text-cyan-300" />
+                      </span>
+                      {profile.githubLabel}
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                    </a>
+                  </li>
                 </ul>
 
                 <div className="mt-8 flex items-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
@@ -167,7 +159,7 @@ export function ContactSection() {
               style={{ backgroundColor: "rgba(5, 7, 13, 0.92)" }}
             >
               <p className="mb-6 text-sm leading-relaxed text-slate-300">
-                Your message will be sent directly to my email. Your email
+                Your message will be sent directly to me. Your email
                 address is used only so I can reply.
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
