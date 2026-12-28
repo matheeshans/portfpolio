@@ -21,8 +21,8 @@ export function EducationSection() {
       <div className="mx-auto w-full max-w-6xl px-6 md:px-8">
         <SectionHeading
           eyebrow="Education"
-          title="Computer science, built on network engineering."
-          description="A BSc (Hons) in Computer Science on top of a Level 5 HND in Network Engineering — theory and infrastructure in equal measure."
+          title="Information technology, built on network engineering."
+          description="A BSc (Hons) in Information Technology (2:1) on top of a Level 5 HND in Network Engineering — theory and infrastructure in equal measure."
         />
 
         <Stagger className="grid gap-6 md:grid-cols-2">

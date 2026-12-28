@@ -10,24 +10,26 @@ export const profile = {
   title: "Full Stack Developer",
   tagline:
     "Building fast, secure and user-focused web applications from front end to back end.",
-  location: "Wembley, London, HA0 2LE, United Kingdom",
+  location: "Wembley, London, United Kingdom",
   shortLocation: "London, UK",
   phone: "07403 334616",
   phoneHref: "tel:+447403334616",
   email: "matheeshans@gmail.com",
   linkedin: "https://linkedin.com/in/matheeshan-sinnathamby-9026564918",
   linkedinLabel: "linkedin.com/in/matheeshan-sinnathamby",
+  github: "https://github.com/matheeshans",
+  githubLabel: "github.com/matheeshans",
   portfolioUrl: "https://portfpolio-rho.vercel.app",
   portfolioLabel: "portfpolio-rho.vercel.app",
   summary:
-    "BSc (Hons) Computer Science graduate seeking a Full Stack Developer role, combining hands-on programming in Python, C++ and modern web technologies with a strong foundation in networking, cybersecurity and IT support. Recently certified in Digital Marketing, Effective Business Websites, AI for Business Professionals, Data Science & Analytics and more — bringing a well-rounded skill set across development, UX, SEO and analytics to build fast, secure, user-focused web applications.",
-  workAuthorization: "Full-time right to work in the United Kingdom",
-  availability: "Immediate / ASAP",
+    "BSc (Hons) Information Technology graduate (Upper Second Class, 2:1) with experience in 24/7 network operations, IT support and full-stack web development. I build responsive, secure applications with JavaScript, TypeScript, React and Next.js, backed by strong networking, cybersecurity, database and troubleshooting skills.",
+  workAuthorization: "UK Graduate Route visa valid to 29 October 2028; eligible to work full-time in the United Kingdom",
+  availability: "Available immediately",
   preferredRoles: [
     "Full Stack Developer",
     "Front-End Developer",
-    "Junior Full-Stack Developer",
-    "Website Support Engineer",
+    "IT Support Engineer",
+    "Network Operations / NOC",
   ],
   languages: [
     { name: "English", level: "Professional Proficiency" },
@@ -52,7 +54,7 @@ export interface HeroHighlight {
 }
 
 export const heroHighlights: HeroHighlight[] = [
-  { icon: "graduation", label: "BSc (Hons) Computer Science" },
+  { icon: "graduation", label: "BSc (Hons) Information Technology (2:1)" },
   { icon: "briefcase", label: "4+ years in tech" },
   { icon: "award", label: "Certificates & courses" },
   { icon: "shield", label: "24/7 NOC experience" },
@@ -87,11 +89,13 @@ export const skillGroups: SkillGroup[] = [
       "HTML5",
       "CSS3",
       "JavaScript (ES6+)",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
       "Responsive design",
-      "Cross-browser compatibility",
-      "Website optimisation",
-      "Best-practice website development",
-      "Website metrics & analytics",
+      "Git & GitHub",
+      "Vercel deployment",
     ],
   },
   {
@@ -101,8 +105,8 @@ export const skillGroups: SkillGroup[] = [
     gradient: "from-violet-400 to-fuchsia-500",
     glow: "rgba(167,139,250,0.35)",
     skills: [
-      "JavaScript",
       "Python",
+      "SQL",
       "C++",
       "Algorithms & data structures",
       "Object-oriented programming",
@@ -124,7 +128,6 @@ export const skillGroups: SkillGroup[] = [
       "Data Science with Python",
       "Machine Learning fundamentals",
       "AI tools for business",
-      "AI Visibility & AI search optimisation",
       "Effective prompting",
       "Ethical AI use",
     ],
@@ -138,7 +141,6 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "Inbound marketing",
       "SEO-friendly content",
-      "AI visibility & AI-powered marketing",
       "Social media strategy",
       "Google Ads (Search, Display, Video, Apps)",
       "Google Analytics",
@@ -229,8 +231,12 @@ export const skillCloud: string[] = [
   "Debugging",
   "Version Control",
   "IoT",
-  "Semrush",
-  "HubSpot",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "GitHub",
+  "Vercel",
 ];
 
 export interface ExperienceItem {
@@ -338,15 +344,30 @@ export interface ProjectItem {
   id: string;
   name: string;
   category: string;
+  status: string;
   summary: string;
   focus: string[];
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export const projects: ProjectItem[] = [
   {
+    id: "personal-portfolio",
+    name: "Personal Portfolio Website",
+    category: "Web Development",
+    status: "Live project",
+    summary:
+      "This responsive portfolio and printable CV, built with Next.js, React, TypeScript and Tailwind CSS and deployed on Vercel with a contact form and view counter.",
+    focus: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://portfpolio-rho.vercel.app",
+    githubUrl: "https://github.com/matheeshans/portfpolio",
+  },
+  {
     id: "smart-parking",
     name: "Smart Parking Management System",
     category: "IoT Simulation",
+    status: "Personal project — case study",
     summary:
       "An IoT simulation project exploring how parking-space occupancy can be monitored and shared, helping drivers identify available spaces more easily.",
     focus: ["Slot occupancy", "Live availability", "IoT workflow", "Parking operations"],
@@ -355,6 +376,7 @@ export const projects: ProjectItem[] = [
     id: "restaurant-management",
     name: "Restaurant Management System",
     category: "Business Application",
+    status: "Personal project — case study",
     summary:
       "A system project centred on organizing restaurant operations and keeping common service workflows in one place.",
     focus: ["Restaurant workflows", "Service operations", "Information management"],
@@ -363,6 +385,7 @@ export const projects: ProjectItem[] = [
     id: "inventory-management",
     name: "Inventory Management System",
     category: "Business Application",
+    status: "Personal project — case study",
     summary:
       "A system for managing inventory records and making stock information easier to maintain, find and review.",
     focus: ["Stock records", "Inventory tracking", "Data organization"],
@@ -371,6 +394,7 @@ export const projects: ProjectItem[] = [
     id: "it-helpdesk",
     name: "IT Helpdesk & Ticketing System",
     category: "IT Service Management",
+    status: "Personal project — case study",
     summary:
       "A helpdesk project focused on recording IT support requests and keeping ticket progress visible through the resolution workflow.",
     focus: ["Support requests", "Ticket tracking", "Issue resolution"],
@@ -379,6 +403,7 @@ export const projects: ProjectItem[] = [
     id: "network-monitoring",
     name: "Network Monitoring Dashboard",
     category: "Networking",
+    status: "Personal project — case study",
     summary:
       "A monitoring dashboard project designed to bring network status and operational information together for easier review.",
     focus: ["Network status", "Monitoring view", "Operational visibility"],
@@ -398,11 +423,11 @@ export interface EducationItem {
 export const education: EducationItem[] = [
   {
     id: "herts",
-    degree: "BSc (Hons) Computer Science",
+    degree: "BSc (Hons) Information Technology",
     institution: "University of Hertfordshire",
-    period: "Sep 2024 – May 2026",
+    period: "Sep 2024 – Jul 2026",
     detail:
-      "Programming, software engineering, data & AI, networking and cybersecurity fundamentals.",
+      "Upper Second Class (2:1), awarded July 2026. Programming, software engineering, databases, data & AI, networking and cybersecurity fundamentals.",
     skills: [
       "Advanced JavaScript",
       "Python",
@@ -429,7 +454,7 @@ export const education: EducationItem[] = [
     institution: "British College of Applied Studies (BCAS)",
     period: "2018 – 2021",
     detail:
-      "Network engineering pathway: routing & switching, network design, security and infrastructure support.",
+      "Overall Pass, awarded February 2021. Network engineering pathway: routing & switching, network design, security and infrastructure support.",
     skills: [
       "Network design & implementation",
       "Routing & switching",
@@ -617,7 +642,7 @@ export const totalLearningItems = certificationGroups.reduce(
 
 export const stats = [
   { label: "Years in tech", value: "4+" },
-  { label: "Courses & credentials", value: `${totalLearningItems}+` },
+  { label: "Courses & credentials", value: String(totalLearningItems) },
   { label: "Skill domains", value: String(skillGroups.length) },
   { label: "Availability", value: "Now" },
 ];
@@ -626,14 +651,14 @@ export const focusAreas = [
   {
     title: "Fast, secure websites",
     description:
-      "Responsive, cross-browser HTML5/CSS3/JavaScript builds with performance optimisation and security best practices baked in.",
+      "Responsive React and Next.js applications with TypeScript, performance optimisation and security best practices built in.",
     icon: "code" as const,
   },
   {
-    title: "SEO & AI visibility",
+    title: "IT support & NOC operations",
     description:
-      "SEO-friendly content, AI search optimisation, Google Ads and analytics so every site is discoverable and measurable.",
-    icon: "megaphone" as const,
+      "Structured troubleshooting, incident management, SLA awareness and clear documentation from 24/7 network operations and IT support.",
+    icon: "wrench" as const,
   },
   {
     title: "Data-informed decisions",

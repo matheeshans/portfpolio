@@ -4,6 +4,8 @@ import {
   Boxes,
   CircleHelp,
   CookingPot,
+  ExternalLink,
+  Globe,
   Network,
   ParkingSquare,
 } from "lucide-react";
@@ -14,6 +16,7 @@ import { Stagger, StaggerItem } from "./reveal";
 import { TiltCard } from "./tilt-card";
 
 const projectIcons = [
+  Globe,
   ParkingSquare,
   CookingPot,
   Boxes,
@@ -44,7 +47,7 @@ export function ProjectsSection() {
         <SectionHeading
           eyebrow="Projects"
           title="Systems built around real operational needs."
-          description="A selection of projects across IoT, business operations, IT support and networking. Each one focuses on making everyday information and workflows easier to manage."
+          description="Live work and honest personal-project case studies across web development, IoT, business operations, IT support and networking."
         />
 
         <Stagger className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -80,9 +83,26 @@ export function ProjectsSection() {
                     {project.name}
                   </h3>
 
-                  <p className="relative mt-4 flex-1 text-sm leading-relaxed text-slate-300/90">
+                  <p className="relative mt-3 text-xs font-medium text-cyan-200">
+                    {project.status}
+                  </p>
+                  <p className="relative mt-3 flex-1 text-sm leading-relaxed text-slate-300/90">
                     {project.summary}
                   </p>
+                  {(project.liveUrl || project.githubUrl) && (
+                    <div className="relative mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+                      {project.liveUrl && (
+                        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-cyan-200 hover:text-white">
+                          Live site <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-cyan-200 hover:text-white">
+                          GitHub code <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )}
 
                   <div className="relative mt-6 border-t border-white/10 pt-5">
                     <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">

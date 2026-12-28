@@ -53,6 +53,10 @@ export default function CvPage() {
             <a href={profile.portfolioUrl} className="underline">
               {profile.portfolioLabel}
             </a>
+            {" | "}
+            <a href={profile.github} className="underline">
+              {profile.githubLabel}
+            </a>
           </p>
         </header>
 
@@ -80,7 +84,7 @@ export default function CvPage() {
                   {project.name}
                 </h3>
                 <span className="text-xs italic text-slate-600">
-                  {project.category}
+                  {project.category} · {project.status}
                 </span>
               </div>
               <p className="mt-1 text-[13px] leading-relaxed text-slate-800">
